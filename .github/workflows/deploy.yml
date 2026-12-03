@@ -11,8 +11,8 @@ jobs:
   test:
     env:
       MONGODB_CLUSTER_ADDRESS: cluster0.dhlufl3.mongodb.net
-      MONGODB_USERNAME: master
-      MONGODB_PASSWORD: Welcome!123%23
+      MONGODB_USERNAME: ${{ secrets.MONGODB_USERNAME }}
+      MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
       PORT: 8080
     environment: testing
     runs-on: ubuntu-latest
@@ -31,7 +31,8 @@ jobs:
       - name: Run tests
         run: npm test
       - name: Output information
-        run: echo "${{ env.MONGODB_CLUSTER_ADDRESS }} "
+        run: |
+          echo "${{ env.MONGODB_CLUSTER_ADDRESS }} "
   deploy:
     needs: test
     runs-on: ubuntu-latest
@@ -39,3 +40,5 @@ jobs:
       - name: Output information
         run: |        
           echo "MONGODB_DB_NAME: ${{ env.MONGODB_DB_NAME}}"
+          echo "MONGODB_USERNAME:${{ env.MONGODB_USERNAME }} "
+          echo "MONGODB_DB_NAME: $MONGODB_DB_NAME"
